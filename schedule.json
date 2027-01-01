@@ -3,16 +3,36 @@
   "start": "2027-01-01 00:00",
   "end": "2027-01-07 23:59",
   "default": [
-    {"from": "00:00", "image": "slots/01_0000.png"},
-    {"from": "07:00", "image": "slots/02_0700.png"},
-    {"from": "12:00", "image": "slots/03_1200.png"},
-    {"from": "18:00", "image": "slots/04_1800.png"},
-    {"from": "22:00", "image": "slots/05_2200.png"}
+    {
+      "from": "00:00",
+      "image": "slots/01_0000.png"
+    },
+    {
+      "from": "07:00",
+      "image": "slots/02_0700.png"
+    },
+    {
+      "from": "12:00",
+      "image": "slots/03_1200.png"
+    },
+    {
+      "from": "18:00",
+      "image": "slots/04_1800.png"
+    },
+    {
+      "from": "22:00",
+      "image": "slots/05_2200.png"
+    }
   ],
   "dates": {
     "2027-01-07": [
-      {"from": "00:00", "image": "slots/99_lastday.png"}
+      {
+        "from": "00:00",
+        "image": "slots/99_lastday.png"
+      }
     ]
   },
-  "off": ""
+  "off": "",
+  "_설명_count": "count.txt에 오늘 날짜와 실제 주문 수를 적으면, 그날은 quota(정원)에서 뺀 남은 수량 띠를 자동으로 만들어 씀. 16명 이상: 残り○名以下(5명 단위 올림) / 15~6명: 残り○名 / 5~1명: 残りわずか！ / 0명: 本日分終了",
+  "quota": 100
 }
