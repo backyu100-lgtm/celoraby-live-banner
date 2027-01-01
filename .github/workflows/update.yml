@@ -1,0 +1,28 @@
+name: 배너 이미지 교체
+on:
+  schedule:
+    - cron: "2,17,32,47 * * * *"   # 15분마다 (UTC 기준, GitHub 사정으로 몇 분 늦을 수 있음)
+  workflow_dispatch: {}
+  push:
+    paths: ["schedule.json", "slots/**"]
+permissions:
+  contents: write
+concurrency: banner
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pillow
+      - run: python scripts/update.py
+      - name: 바뀌었으면 커밋
+        run: |
+          if ! git diff --quiet counter.png; then
+            git config user.name "banner-bot"
+            git config user.email "banner-bot@users.noreply.github.com"
+            git add counter.png
+            git commit -m "배너 교체 $(TZ=Asia/Tokyo date '+%m/%d %H:%M') JST"
+            git push
+          fi
